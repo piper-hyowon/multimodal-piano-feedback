@@ -1,0 +1,42 @@
+conditions:
+  text_only:
+    description: "미디어 없이 사용자 설명만"
+    input_mode: "none"
+    require_context: true
+
+  frames_only:
+    description: "진짜 Baseline — 영상 프레임만, 오디오 정보 0%"
+    input_mode: "frames"
+
+  native_raw:
+    description: "영상 파일을 raw 그대로 Gemini에 업로드 (오디오+영상 모두 native)"
+    input_mode: "native_video"
+
+  midi_extracted:
+    description: "오디오에서 basic-pitch로 음표 추출 후 텍스트로 전달 (영상 프레임 포함)"
+    input_mode: "frames"
+    add_midi: true
+
+  spectrogram:
+    description: "오디오를 스펙트로그램 이미지로 전달 (영상 프레임 포함)"
+    input_mode: "frames"
+    add_spectrogram: true
+
+  exp2_practice_history:
+    description: "native_raw + 과거 연습 기록"
+    input_mode: "native_video"
+    use_practice_history: true
+
+  exp3a_pain_blind:
+    description: "native_raw와 동일 입력, 통증 정보 없이 감지 여부 테스트"
+    input_mode: "native_video"
+
+  exp3b_pain_informed:
+    description: "exp3a + 통증 정보(context)"
+    input_mode: "native_video"
+    require_context: true
+
+  reference_comparison:
+    description: "내 연주 + 참고 연주를 함께 업로드해 비교"
+    input_mode: "native_video"
+    use_reference: true

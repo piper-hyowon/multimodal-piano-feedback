@@ -1,0 +1,20 @@
+google-genai>=0.3.0
+python-dotenv>=1.0.0
+pyyaml>=6.0
+
+# 영상/이미지 처리
+opencv-python>=4.9.0
+
+# 스펙트로그램 렌더링
+matplotlib>=3.8.0
+numpy<2.0          # basic-pitch/resampy 계열이 numpy 2.x와 충돌하는 경우가 있어 1.x로 고정
+
+# pkg_resources 필요 (resampy가 이걸 씀).
+# setuptools 82.0.0(2026.2)부터 pkg_resources가 완전히 제거되었으므로 반드시 상한을 걸 것.
+setuptools>=68.0.0,<82
+
+# basic-pitch 자체가 scikit-learn 1.5.1 이하만 지원 (에러 메시지에서 확인된 상한)
+scikit-learn<=1.5.1
+
+# MIDI/음표 추출 — onnx 백엔드 사용 (Apple Silicon Mac에서 tensorflow보다 설치 이슈 적음)
+basic-pitch[onnx]>=0.4.0
